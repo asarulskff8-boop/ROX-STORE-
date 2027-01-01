@@ -1,0 +1,6 @@
+{
+  "name": "ROX STORE",
+  "description": "ROX STORE — Next-gen Play Store style Android app marketplace with scalable Cloudflare R2 storage, instant auto-install, ROX AI, and Admin Console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

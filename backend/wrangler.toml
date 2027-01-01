@@ -1,0 +1,24 @@
+name = "store3d-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+ADMIN_EMAIL = "asarulsk8695@gmail.com"
+FIREBASE_PROJECT_ID = "gen-lang-client-0048258181"
+# Optional comma-separated allowed CORS origins for browser requests (native Android OkHttp does not require CORS):
+# ALLOWED_ORIGINS = "https://admin.example.com"
+
+# Required secret (configure via CLI — NEVER commit secrets into wrangler.toml):
+# npx wrangler secret put R2_CONFIG_ENCRYPTION_KEY
+# Optional secret:
+# npx wrangler secret put FCM_SERVICE_ACCOUNT_JSON
+
+[[d1_databases]]
+binding = "DB"
+database_name = "store3d_db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Optional Workers R2 binding fallback (used only if dynamic R2 S3 credentials are not configured in Admin Dashboard)
+[[r2_buckets]]
+binding = "APK_BUCKET"
+bucket_name = "store3d-apks"

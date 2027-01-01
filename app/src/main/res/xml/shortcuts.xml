@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="admin_dashboard"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_admin"
+        android:shortcutShortLabel="@string/shortcut_admin_short"
+        android:shortcutLongLabel="@string/shortcut_admin_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="sweetapp://route/admin_dashboard"
+            android:targetClass="com.example.MainActivity"
+            android:targetPackage="com.aistudio.store3d.kxvmqr" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="upload_app"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_upload"
+        android:shortcutShortLabel="@string/shortcut_upload_short"
+        android:shortcutLongLabel="@string/shortcut_upload_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="sweetapp://route/app_upload"
+            android:targetClass="com.example.MainActivity"
+            android:targetPackage="com.aistudio.store3d.kxvmqr" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="bot_ai"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_bot_ai"
+        android:shortcutShortLabel="@string/shortcut_bot_short"
+        android:shortcutLongLabel="@string/shortcut_bot_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="sweetapp://route/bot_ai"
+            android:targetClass="com.example.MainActivity"
+            android:targetPackage="com.aistudio.store3d.kxvmqr" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Sweet App user profile stored in Firestore",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Verified Google account email" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoUrl": { "type": "string", "description": "Optional Google avatar URL" },
+        "emailVerified": { "type": "boolean", "description": "Whether email is verified" },
+        "isBlocked": { "type": "boolean", "description": "Admin moderation block flag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "lastLoginAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest login" }
+      },
+      "required": ["uid", "email", "displayName", "emailVerified", "isBlocked", "createdAt", "lastLoginAt"]
+    },
+    "DeveloperProfile": {
+      "title": "DeveloperProfile",
+      "description": "Private developer registration profile isolated to owner and admin",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "mobileNumber": { "type": "string", "description": "Developer contact mobile number" },
+        "fullName": { "type": "string", "description": "Developer legal full name" },
+        "dateOfBirth": { "type": "string", "description": "Date of birth YYYY-MM-DD" },
+        "address": { "type": "string", "description": "Developer physical address" },
+        "privacyAccepted": { "type": "boolean", "description": "Developer privacy policy consent" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "mobileNumber", "fullName", "dateOfBirth", "address", "privacyAccepted", "createdAt", "updatedAt"]
+    },
+    "StoreApp": {
+      "title": "StoreApp",
+      "description": "Android app or game published or pending review on Sweet App",
+      "type": "object",
+      "properties": {
+        "packageName": { "type": "string" },
+        "name": { "type": "string" },
+        "shortDesc": { "type": "string" },
+        "fullDesc": { "type": "string" },
+        "whatsNew": { "type": "string" },
+        "developerId": { "type": "string" },
+        "developerName": { "type": "string" },
+        "isGame": { "type": "boolean" },
+        "categoryId": { "type": "string" },
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "sizeBytes": { "type": "integer" },
+        "minSdk": { "type": "integer" },
+        "sha256": { "type": "string" },
+        "signatureHash": { "type": "string" },
+        "permissions": { "type": "array" },
+        "iconPath": { "type": "string" },
+        "screenshotPaths": { "type": "array" },
+        "videoPath": { "type": "string" },
+        "apkPath": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PUBLISHED", "REJECTED", "REMOVED"] },
+        "rejectionReason": { "type": "string" },
+        "scanResult": { "type": "string", "enum": ["CLEAN", "SCANNING", "FLAGGED"] },
+        "scanDetails": { "type": "string" },
+        "isFeatured": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "downloadsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "packageName", "name", "shortDesc", "fullDesc", "whatsNew",
+        "developerId", "developerName", "isGame", "categoryId",
+        "versionName", "versionCode", "sizeBytes", "minSdk",
+        "sha256", "signatureHash", "permissions", "iconPath",
+        "screenshotPaths", "apkPath", "status", "scanResult",
+        "scanDetails", "isFeatured", "ratingAvg", "ratingCount",
+        "downloadsCount", "createdAt", "updatedAt"
+      ]
+    },
+    "AppReview": {
+      "title": "AppReview",
+      "description": "User rating and review for a store app",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "AppReport": {
+      "title": "AppReport",
+      "description": "Abuse or malware report submitted by a user",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "reporterId", "reason", "details", "createdAt"]
+    },
+    "AppCategory": {
+      "title": "AppCategory",
+      "description": "Store category metadata",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "isGame": { "type": "boolean" },
+        "iconKey": { "type": "string" }
+      },
+      "required": ["nameEn", "nameBn", "isGame", "iconKey"]
+    },
+    "BannerItem": {
+      "title": "BannerItem",
+      "description": "Featured promotional banner",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "subtitleEn": { "type": "string" },
+        "subtitleBn": { "type": "string" },
+        "badgeEn": { "type": "string" },
+        "badgeBn": { "type": "string" },
+        "drawableKey": { "type": "string" },
+        "targetAppId": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["titleEn", "titleBn", "subtitleEn", "subtitleBn", "badgeEn", "badgeBn", "drawableKey", "active"]
+    },
+    "WishlistEntry": {
+      "title": "WishlistEntry",
+      "description": "User saved app wishlist item",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "addedAt"]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "Per-user deduplicated app download record",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string" },
+        "downloadedVersionCode": { "type": "integer" },
+        "downloadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "downloadedVersionCode", "downloadedAt"]
+    },
+    "StoreNotification": {
+      "title": "StoreNotification",
+      "description": "User notification for approvals, rejections, or updates",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "targetAppId": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile accounts keyed by Firebase UID"
+    },
+    "/users/{userId}/wishlist/{appId}": {
+      "schema": { "$ref": "#/entities/WishlistEntry" },
+      "description": "User saved wishlist apps"
+    },
+    "/users/{userId}/downloads/{appId}": {
+      "schema": { "$ref": "#/entities/DownloadRecord" },
+      "description": "User deduplicated download history"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/StoreNotification" },
+      "description": "User notification inbox"
+    },
+    "/developers/{userId}": {
+      "schema": { "$ref": "#/entities/DeveloperProfile" },
+      "description": "Private developer KYC details"
+    },
+    "/apps/{appId}": {
+      "schema": { "$ref": "#/entities/StoreApp" },
+      "description": "Apps and games catalog"
+    },
+    "/apps/{appId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/AppReview" },
+      "description": "App ratings and reviews"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AppReport" },
+      "description": "User submitted app reports"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/AppCategory" },
+      "description": "Store taxonomy categories"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/BannerItem" },
+      "description": "Featured promotional banners"
+    }
+  }
+}
